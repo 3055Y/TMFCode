@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jiawen Liu (刘嘉雯) · Personal Homepage</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-2: #0ea5e9;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-2: #818cf8;
+      --shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--text-secondary); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.18s ease;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 42px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .avatar-wrap {
+      width: 168px;
+      height: 168px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 50%, #f0f9ff 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .avatar-wrap {
+      background: linear-gradient(135deg, #1e293b 0%, #1e1b4b 55%, #0c4a6e 100%);
+    }
+    .avatar-initials {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .avatar-caption {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .hero-name {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+    }
+    .hero-cn {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 8px;
+    }
+    .hero-role {
+      margin-top: 6px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .hero-bio {
+      margin-top: 14px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+    .tags {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .social-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.16s ease;
+    }
+    .pill-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.3px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .badge.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .card p {
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+    .card-foot {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .mini-chip {
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    /* Timeline (Education) */
+    .timeline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .tl-item + .tl-item {
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+    .tl-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: ui-monospace, monospace;
+      padding-top: 2px;
+    }
+    .tl-school { font-size: 15.5px; font-weight: 700; }
+    .tl-degree { font-size: 13.8px; color: var(--text-secondary); margin-top: 2px; }
+    .tl-loc { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Skills */
+    .skill-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .skill-group h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 26px 20px; }
+      .avatar-wrap { margin: 0 auto; width: 132px; height: 132px; }
+      .tags, .social-row { justify-content: center; }
+      .card-grid, .skill-panel { grid-template-columns: 1fr; }
+      .tl-item { grid-template-columns: 1fr; gap: 4px; }
+      .nav-links { gap: 12px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">JL</span>
+        <span>Jiawen Liu</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero / About -->
+    <section class="hero" id="about">
+      <div class="avatar-wrap">
+        <!-- TODO: 如果想放个人照片，把下面两行替换成 <img src="avatar.jpg" alt="Jiawen Liu" style="width:100%;height:100%;object-fit:cover;" /> -->
+        <div class="avatar-initials">JL</div>
+        <div class="avatar-caption">UCAS · CS</div>
+      </div>
+
+      <div>
+        <h1 class="hero-name">
+          Jiawen Liu <span class="hero-cn">刘嘉雯</span>
+        </h1>
+        <div class="hero-role">
+          M.S. Student · School of Computer Science and Technology, University of Chinese Academy of Sciences (UCAS)
+        </div>
+        <p class="hero-bio">
+          I am a graduate student in Computer Science and Technology at UCAS. My research focuses on
+          <strong>Industrial Time-Series Foundation Models</strong>, <strong>Cross-Machine Fault Diagnosis &amp; Remaining Useful Life (RUL) Prognosis</strong>,
+          <strong>Sparse Mixture-of-Experts (MoE)</strong>, and <strong>LLM-Powered Industrial PHM Agents</strong>.
+          I aim to build unified, physically grounded models that generalize seamlessly to unseen rotating machinery with zero or few fault samples.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Time-Series Foundation Models</span>
+          <span class="tag">Rotating Machinery PHM</span>
+          <span class="tag">Sparse-MoE</span>
+          <span class="tag">Zero/Few-Shot Generalization</span>
+          <span class="tag">LLM Agents</span>
+        </div>
+
+        <div class="social-row">
+          <!-- TODO: 将下面的链接和邮箱替换为你自己的真实地址 -->
+          <a class="pill-link" href="mailto:your_email@mails.ucas.ac.cn">✉️ Email</a>
+          <a class="pill-link" href="https://github.com/your-username" target="_blank" rel="noopener">💻 GitHub</a>
+          <a class="pill-link" href="https://orcid.org/0009-0000-0000-0000" target="_blank" rel="noopener">🆔 ORCID</a>
+          <a class="pill-link" href="https://openreview.net/profile?id=~Jiawen_Liu1" target="_blank" rel="noopener">📄 OpenReview</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Projects -->
+    <section id="research">
+      <h2 class="section-title">Selected Research &amp; Projects</h2>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-meta">
+            <span class="badge accent">Foundation Model</span>
+            <span class="badge">In Preparation · 2026</span>
+          </div>
+          <h3>Rotating-UniTS MoE: Unified Cross-Rig Fault Diagnosis &amp; Continuous RUL Prognosis</h3>
+          <p>
+            A physics-guided Sparse-MoE time-series foundation model (26.1M total / 13.1M active params) unifying
+            multi-granularity fault diagnosis (L1/L2/L3) across 15 bearing &amp; gearbox datasets and continuous RUL
+            prediction across 3 run-to-failure rigs (XJTU-SY, PHM2012, NASA IMS) under strict 15-fold LODO evaluation.
+          </p>
+          <div class="card-foot">
+            <span class="mini-chip">PyTorch</span>
+            <span class="mini-chip">Sparse-MoE (Top-2/8)</span>
+            <span class="mini-chip">15-Fold LODO</span>
+            <span class="mini-chip">3-Rig RUL</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span class="badge accent">Zero-Fault-Shot AD</span>
+            <span class="badge">Research Highlight</span>
+          </div>
+          <h3>Training-Free Healthy-Prototype Anchoring for Unseen Machinery Anomaly Detection</h3>
+          <p>
+            Enables plug-and-play cross-machine anomaly detection using only 10 healthy startup vibration windows
+            (zero fault samples, zero gradient updates), boosting 15-fold unseen AUROC from 58.6% to 85.4%
+            (reaching 99.5%–100.0% on 6 unseen industrial rigs).
+          </p>
+          <div class="card-foot">
+            <span class="mini-chip">Zero-Fault-Shot</span>
+            <span class="mini-chip">Hilbert Envelope</span>
+            <span class="mini-chip">85.4% Avg AUROC</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span class="badge accent">AI Agent System</span>
+            <span class="badge">Interactive Demo</span>
+          </div>
+          <h3>PHM-Agent: Decoupled Sparse-MoE Tool Engine &amp; LLM Diagnostic Workbench</h3>
+          <p>
+            Combines a relational SQLite metadata registry (18 rigs, 145K+ windows), millisecond-latency Sparse-MoE
+            inference tools, spectral physical consistency checks, and pluggable LLM function calling to generate
+            interpretable Chinese diagnostic &amp; maintenance reports.
+          </p>
+          <div class="card-foot">
+            <span class="mini-chip">LLM Function Calling</span>
+            <span class="mini-chip">SQLite Metadata</span>
+            <span class="mini-chip">Canvas Telemetry UI</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span class="badge">Benchmarking</span>
+            <span class="badge">Reproducible</span>
+          </div>
+          <h3>Fair Cross-Rig PHM Benchmark Suite</h3>
+          <p>
+            Standardized zero-augmentation, 5-seed evaluation benchmark comparing modern deep PHM baselines
+            (ResNet1D, IMSFACNN, DP-MRTN, Transformer, CNN-LSTM, TARTDN, InversePINN) across 15 diagnostic tasks
+            and multi-rig RUL trajectories.
+          </p>
+          <div class="card-foot">
+            <span class="mini-chip">18 Industrial Rigs</span>
+            <span class="mini-chip">7 Baselines</span>
+            <span class="mini-chip">5-Seed Protocol</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2025 – Present</div>
+          <div>
+            <div class="tl-school">University of Chinese Academy of Sciences (UCAS)</div>
+            <div class="tl-degree">M.S. Student, School of Computer Science and Technology</div>
+            <div class="tl-loc">Beijing, China · Research in Industrial Foundation Models &amp; PHM</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2021 – 2025</div>
+          <div>
+            <div class="tl-school">Nanjing University of Aeronautics and Astronautics (NUAA)</div>
+            <div class="tl-degree">B.Eng., Computer Science and Technology</div>
+            <div class="tl-loc">Nanjing, China</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">Technical Stack</h2>
+      <div class="skill-panel">
+        <div class="skill-group">
+          <h4>Deep Learning &amp; AI</h4>
+          <div class="skill-list">
+            <span class="mini-chip">PyTorch</span>
+            <span class="mini-chip">Transformers</span>
+            <span class="mini-chip">Sparse-MoE</span>
+            <span class="mini-chip">Few-Shot / PEFT</span>
+            <span class="mini-chip">LLM Agents</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Signal &amp; Data</h4>
+          <div class="skill-list">
+            <span class="mini-chip">FFT / Hilbert</span>
+            <span class="mini-chip">NumPy / SciPy</span>
+            <span class="mini-chip">scikit-learn</span>
+            <span class="mini-chip">SQLite / HDF5</span>
+            <span class="mini-chip">Matplotlib</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Engineering</h4>
+          <div class="skill-list">
+            <span class="mini-chip">Python</span>
+            <span class="mini-chip">Linux / CUDA</span>
+            <span class="mini-chip">Git / GitHub</span>
+            <span class="mini-chip">HTML / JS</span>
+            <span class="mini-chip">LaTeX</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <p>© <span id="year"></span> Jiawen Liu (刘嘉雯) · Built with clean HTML &amp; CSS · Hosted ready for GitHub Pages</p>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const root = document.documentElement;
+    const btn = document.getElementById("themeToggle");
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark") {
+      root.setAttribute("data-theme", "dark");
+      btn.textContent = "☀️ Light";
+    }
+    btn.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("theme", "light");
+        btn.textContent = "🌙 Dark";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        localStorage.setItem("theme", "dark");
+        btn.textContent = "☀️ Light";
+      }
+    });
+  </script>
+</body>
+</html>

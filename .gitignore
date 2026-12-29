@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+*.log
+# 如果有超大模型权重或数据文件，按需忽略：
+*.pt
+*.pth
+*.npy
+*.hdf5
+*.pkl
